@@ -1,0 +1,14 @@
+version = 1
+mount_point = "/tmp/stash-travel"        # the folder the agent reads
+
+[sources.prefs]                          # one source, named "prefs"
+kind = "agentcore-memory"
+arn  = "arn:aws:bedrock-agentcore:us-west-2:YOUR_ACCOUNT_ID:memory/YOUR_MEMORY_ID"
+auth = { sigv4 = {} }                    # sign requests with the standard AWS credential chain
+namespaces = ["/actor/demo-user/*"]      # only read this user's records
+write.trajectory.actor = "demo-user"     # send every turn to AWS as this user
+
+[sources.travel_api]                     # a dummy MCP server with fake flights and hotels
+kind = "mcp"
+description = "Fake flight and hotel search, for demos"
+url = "http://127.0.0.1:8766/mcp"        # Streamable HTTP; start it with: python dummy_mcp/travel_server.py
